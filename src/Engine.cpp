@@ -19,8 +19,6 @@ Engine::Engine(std::set<Entity> entities, EventHandler& event_handler, GameMap g
 	this->fb = (unsigned short *) 0xA0400000;
 	// store instance of entities
 	this->entities = entities;
-	// store instance of event handler
-	this->event_handler = event_handler;
 	// store instance of game map
 	this->game_map = game_map;
 	// store instance of player instance
