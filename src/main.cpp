@@ -43,9 +43,6 @@ int main(){
 	// initialize the palette
 	init_palette();
 
-	// Set of entities
-	std::set<Entity> entities;
-
 	// create instance of event handler
 	EventHandler events = EventHandler();
 
@@ -56,7 +53,7 @@ int main(){
 	GameMap game_map = generate_dungeon(MAX_ROOMS, ROOM_MIN_SIZE, ROOM_MAX_SIZE, MAP_WIDTH, MAP_HEIGHT, player);
 
 	// create instance of the game engine
-	Engine engine = Engine(entities, events, game_map, player);
+	Engine engine = Engine(events, game_map, player);
 
 	// create instance of the interrupt manager
 	InterruptsManager& interrupts_manager = InterruptsManager::getInstance();

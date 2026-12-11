@@ -14,8 +14,13 @@
  * @return game map instance containing the dungeon
  */
 const GameMap generate_dungeon(const unsigned short int max_rooms, const unsigned short int room_min_size, const unsigned short int room_max_size, const unsigned short int map_width, const unsigned short int map_height, Entity &player) {
+	// create set to hold player
+	std::set<Entity> entities;
+	// insert the player into the set
+	entities.insert(player);
+
 	// create instance of game map
-	GameMap dungeon = GameMap(map_width, map_height);
+	GameMap dungeon = GameMap(map_width, map_height, entities);
 
 	// create vector to hold rooms in dungeon
 	std::vector<RectangularRoom> rooms;

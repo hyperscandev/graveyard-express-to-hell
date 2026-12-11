@@ -5,22 +5,21 @@
 #include "tv/tv.h"
 #include "Entity.h"
 #include "GameMap.h"
-#include <set>
 
 class EventHandler;
 
 /**
  * Game Engine class
  *
- * handles user input, rendering the game map, player, enemies and items
+ * handles user input, rendering the game map, player
  */
 class Engine {
 	public:
-		//! class constructor with parameters to hold set of entities, game map and player as well as an instance of the event handler class
-		Engine(std::set<Entity> entities, EventHandler& event_handler, GameMap game_map, Entity player);
+		//! class constructor with parameters for game map and player as well as an instance of the event handler class
+		Engine(EventHandler& event_handler, GameMap game_map, Entity player);
 		//! handles user input
 		void handle_events();
-		//! renders player, entities and game map to the framebuffer
+		//! renders player and game map to the framebuffer
 		void render() const;
 		const GameMap& getGameMapInstance() const;
 		//! processes VBlank code
@@ -28,8 +27,6 @@ class Engine {
 	private:
 		//! stupid framebuffer for now
 		unsigned short *fb;
-		//! set of entities
-		std::set<Entity> entities;
 		//! instance of event handler reference
 		EventHandler &event_handler;
 		//! instance of game map

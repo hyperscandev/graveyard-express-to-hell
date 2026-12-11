@@ -4,7 +4,9 @@
 #include "tv/tv.h"
 #include "Tile_Types.h"
 #include <vector>
+#include <set>
 #include"bresenham.h"
+#include "Entity.h"
 
 /**
  * Game Map class
@@ -15,8 +17,8 @@ class GameMap {
 	public:
 		//! class constructor
 		GameMap();
-		//! class constructor with parameters to define it's width and height
-		GameMap(const unsigned int width, const unsigned int height);
+		//! class constructor with parameters to define it's width and height and hold a set of entities
+		GameMap(const unsigned int width, const unsigned int height, std::set<Entity> entities);
 		//! returns the maps width
 		unsigned int getWidth() const;
 		//! returns the maps height
@@ -42,6 +44,8 @@ class GameMap {
 		unsigned int height;
 		//! vector of map tiles
 		std::vector<std::vector<Tile> > tiles;
+		//! set of entities
+		std::set<Entity> entities;
 		//! vector of tiles the player can currently see
 		std::vector<std::vector<bool> > visible;
 		//! vector of tile Tiles the player has seen before

@@ -9,16 +9,13 @@ unsigned short *fb = (unsigned short *) 0xA0400000;
 /**
  * full class constructor
  *
- * @param entities set of entities to update and render
  * @param event_handler instance of event handler
  * @param game_map instance of game map
  * @param player instance of player entity
  */
-Engine::Engine(std::set<Entity> entities, EventHandler& event_handler, GameMap game_map, Entity player): event_handler(event_handler) {
+Engine::Engine(EventHandler& event_handler, GameMap game_map, Entity player): event_handler(event_handler) {
 	// assign frabebuffer pointer
 	this->fb = (unsigned short *) 0xA0400000;
-	// store instance of entities
-	this->entities = entities;
 	// store instance of game map
 	this->game_map = game_map;
 	// store instance of player instance
@@ -46,27 +43,14 @@ void Engine::handle_events() {
 }
 
 /**
- * renders the game map, entities and player to the framebuffer(screen)
+ * renders the game map and player to the framebuffer(screen)
  */
 void Engine::render() const {
 	// draw the map
 	game_map.render(fb);
 
-	// erase all the entities from their previous positions
-	for (std::set<Entity>::const_iterator it = entities.begin(); it != entities.end(); ++it) {
-		tv_print(fb, it->getPrevX(), it->getPrevY(), " ");
-	}
-
 	// erase the player from the previous position
 	tv_print(fb, player.getPrevX(), player.getPrevY(), " ");
-
-	// draw all the entities in their new positions
-	for (std::set<Entity>::const_iterator it = entities.begin(); it != entities.end(); ++it) {
-		// only if they are within the player's field of view
-		if (game_map.is_visible(it->getX(), it->getY())) {
-			tv_print(fb, it->getX(), it->getY(), it->getChar());
-		}
-	}
 
 	// draw the player on the screen
 	tv_print(fb, player.getX(), player.getY(), player.getChar());

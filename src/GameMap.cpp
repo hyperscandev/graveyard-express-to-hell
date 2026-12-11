@@ -10,7 +10,7 @@
 /**
  * Class constructor
  */
- GameMap::GameMap(const unsigned int width, const unsigned int height) {
+ GameMap::GameMap(const unsigned int width, const unsigned int height, std::set<Entity> entities) {
  	// set the map width
  	this->width = width;
  	 // set the map height
@@ -21,6 +21,8 @@
  	visible = std::vector<std::vector<bool> >(width, std::vector<bool>(height));
  	// initalize the 2d array for the map tiles the player has seen
  	explored = std::vector<std::vector<bool> >(width, std::vector<bool>(height));
+ 	// store instance of entities
+	this->entities = entities;
  	
  	/** fill the game map entirely with walls; the procedural generator will carve out rooms later
  	 *  also initalize all tiles the player sees and seen to false 
@@ -182,6 +184,14 @@ void GameMap::render(unsigned short *fb) const {
 			} else {
 				tv_print(fb, x, y, " ");
 			}
+		}
+	}
+
+	// draw all the entities in their new positions
+	for (std::set<Entity>::const_iterator it = entities.begin(); it != entities.end(); ++it) {
+		// only if they are within the player's field of view
+		if (is_visible(it->getX(), it->getY())) {
+			tv_print(fb, it->getX(), it->getY(), it->getChar());
 		}
 	}
 }
