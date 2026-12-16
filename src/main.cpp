@@ -25,6 +25,7 @@ const unsigned short int MAP_HEIGHT = 24;
 const unsigned short int ROOM_MAX_SIZE = 5;
 const unsigned short int ROOM_MIN_SIZE = 3;
 const unsigned short int MAX_ROOMS = 10;
+const unsigned short int MAX_MONSTERS_PER_ROOM = 2;
 
 int main(){
 	
@@ -50,7 +51,7 @@ int main(){
 	Entity player = Entity(SCREEN_WIDTH / 2, (SCREEN_HEIGHT / 2) - 5, "@", 0);
 
 	/* create a dungeon */
-	GameMap game_map = generate_dungeon(MAX_ROOMS, ROOM_MIN_SIZE, ROOM_MAX_SIZE, MAP_WIDTH, MAP_HEIGHT, player);
+	GameMap game_map = generate_dungeon(MAX_ROOMS, ROOM_MIN_SIZE, ROOM_MAX_SIZE, MAP_WIDTH, MAP_HEIGHT, MAX_MONSTERS_PER_ROOM, player);
 
 	// create instance of the game engine
 	Engine engine = Engine(events, game_map, player);

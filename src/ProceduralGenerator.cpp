@@ -9,11 +9,12 @@
  * @param room_max_size maxinum size of the generated room(characters)
  * @param map_width the width of the game map the dungeon will reside
  * @param map_height the height of the game map the dungeon will reside
+ * @param max_monsters_per_room the maximum number of monsters to place per room
  * @param player instance of the player entity
  *
  * @return game map instance containing the dungeon
  */
-const GameMap generate_dungeon(const unsigned short int max_rooms, const unsigned short int room_min_size, const unsigned short int room_max_size, const unsigned short int map_width, const unsigned short int map_height, Entity &player) {
+const GameMap generate_dungeon(const unsigned short int max_rooms, const unsigned short int room_min_size, const unsigned short int room_max_size, const unsigned short int map_width, const unsigned short int map_height, const unsigned short int max_monsters_per_room, Entity &player) {
 	// create set to hold player
 	std::set<Entity> entities;
 	// insert the player into the set
