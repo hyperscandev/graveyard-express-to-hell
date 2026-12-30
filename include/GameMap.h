@@ -34,7 +34,7 @@ class GameMap {
 		//! returns if the tile at the given x/y coordinate is visible
 		bool is_visible(const unsigned short int x, const unsigned short int y) const;
 		//! computes a field of view
-		void compute_fov(int px, int py, int radius);
+		void compute_fov(const int px, const int py, const int radius);
 		//! renders the game map
 		void render(unsigned short *fb) const;
 	private:
