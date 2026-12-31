@@ -126,7 +126,7 @@ bool GameMap::is_visible(const unsigned short int x, const unsigned short int y)
  * @param py the y coordinate of the origin point the field of view is calculated from
  * @param radius how many tiles out from (px, py) is visible, in tile units
  */
-void GameMap::compute_fov(int px, int py, int radius) {
+void GameMap::compute_fov(const int px, const int py, const int radius) {
 	// reset visible
 	for (unsigned short int x = 0; x < width; ++x) {
 		std::fill(visible[x].begin(), visible[x].end(), false);
